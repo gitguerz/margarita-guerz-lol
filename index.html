@@ -20,12 +20,32 @@
   <!-- Opens the connection to Google Fonts early so fonts load faster -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap">
   <!-- Loads two fonts: Cormorant Garamond for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
+  <!-- The block below is business info written for Google, not for people: it helps the salon show up in Maps and search once this is its real site. Values come from its Google listing and its Vagaro page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Simply Hair by Margarita",
+    "telephone": "+1-845-729-9278",
+    "address": { "@type": "PostalAddress", "streetAddress": "357 Windsor Hwy, Suite 700", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.4604176, "longitude": -74.0531112 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday"], "opens": "10:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "12:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" }
+    ],
+    "paymentAccepted": "Cash",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 5.0, "reviewCount": 48 }
+  }
+  </script>
+  <!-- End of the business info for Google -->
 </head>
-<body>
+<body class="margarita">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -219,8 +239,13 @@
             <!-- Where the quote came from -->
           </figure>
         </div>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Simply+Hair+by+Margarita+357+Windsor+Hwy+New+Windsor+NY">Read all reviews on Google</a>
-        <!-- Link to the full list of reviews -->
+        <div class="link-row">
+          <!-- Two review links side by side -->
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Simply+Hair+by+Margarita+357+Windsor+Hwy+New+Windsor+NY">Read all reviews on Google</a>
+          <!-- Link to the full list of reviews -->
+          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJ77DSh_4t3YkRhtFOSNpv_eQ">Leave a review</a>
+          <!-- Opens Google's write-a-review box for the salon -->
+        </div>
       </div>
     </section>
 
@@ -234,7 +259,9 @@
           <!-- Small label -->
           <h2 id="visit-title">Come as you are.</h2>
           <!-- Section heading -->
-          <address>357 Windsor Hwy<br>New Windsor, NY 12553</address>
+          <address>357 Windsor Hwy, Suite 700<br>New Windsor, NY 12553</address>
+          <!-- Street address, with the suite number from the salon's booking page -->
+          <p>Free parking out front. Easy to reach from Newburgh, Vails Gate and Cornwall.</p>
           <!-- Street address -->
           <p><a class="phone" href="tel:+18457299278">845-729-9278</a></p>
           <!-- Phone number that starts a call -->
@@ -266,6 +293,14 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens -->
+    <a class="action-main" href="tel:+18457299278">Call to book</a>
+    <!-- Starts a phone call, the salon books by phone -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=357+Windsor+Hwy+New+Windsor+NY+12553">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Small print at the bottom -->

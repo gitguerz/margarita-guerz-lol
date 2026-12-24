@@ -161,3 +161,57 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== Salon tweaks ===== */
 h1, h2 { font-weight: 600; } /* Cormorant reads best a little heavier at display sizes */
 .hero h1 { font-weight: 600; } /* same for the main headline */
+
+/* ===== Margarita's own look: a colorist's swatch ring ===== */
+.margarita { --plum: #3A1E3B; --plum-deep: #27122A; --honey: #D9A15B; --rose: #C9798A; --lilac: #F4EEF3; --serif: 'Fraunces', Georgia, serif; background: var(--lilac); } /* deep plum, honey blonde, rose, pale lilac */
+.margarita h1, .margarita h2, .margarita .logo { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; } /* soft, curvy serif */
+.margarita .hero h1 { font-style: italic; font-size: clamp(2.6rem, 6vw, 4.6rem); } /* italic headline, like a flowing curl */
+.margarita h2 { color: var(--plum); } /* plum headings on light bands */
+.margarita .prices h2, .margarita .visit h2 { color: #fff; } /* white on the dark bands */
+.margarita .hero-shade { background: linear-gradient(90deg, rgba(39, 18, 42, 0.92) 0%, rgba(39, 18, 42, 0.55) 45%, rgba(39, 18, 42, 0.05) 75%), linear-gradient(0deg, rgba(39, 18, 42, 0.95) 0%, rgba(39, 18, 42, 0) 55%); } /* plum shade instead of the template brown */
+.margarita .site-header, .margarita .visit { background-color: var(--plum-deep); } /* plum header and visit band */
+.margarita .flag-stripe { height: 10px; background: linear-gradient(90deg, #2A1A12, #6B4226 30%, var(--honey) 70%, #F3DDB3); } /* root-to-ends color melt, the balayage itself */
+.margarita .eyebrow, .margarita .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--rose); } /* plain rose labels */
+.margarita .eyebrow-light { color: var(--honey); } /* honey labels on dark */
+.margarita .logo span { color: var(--honey); } /* honey line under the name */
+
+/* The services hang like hair swatches on a colorist's ring */
+.margarita .prices { background-color: var(--plum); } /* plum band */
+.margarita .price-list { position: relative; padding-left: 0; } /* holds the ring */
+.margarita .price-list li { position: relative; display: block; padding: 22px 22px 22px 96px; margin-bottom: 14px; border: 0; border-radius: 6px 40px 40px 6px; background: rgba(255, 255, 255, 0.06); } /* each service a swatch card */
+.margarita .price-list li::before { content: ""; position: absolute; left: 18px; top: 50%; width: 56px; height: 14px; margin-top: -7px; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 4px var(--plum); } /* the punched hole the ring goes through */
+.margarita .price-list li::after { content: ""; position: absolute; left: 30px; top: 12px; bottom: 12px; width: 32px; border-radius: 4px 4px 16px 16px; background: var(--swatch); } /* the strand of hair */
+.margarita .price-list li::before { z-index: 1; left: 30px; width: 32px; top: 10px; margin-top: 0; height: 10px; border-radius: 3px; background: #CFC6CE; box-shadow: none; } /* the metal clip at the top of the strand */
+.margarita .price-list li:nth-child(1) { --swatch: linear-gradient(180deg, #1E120D, #3B2418); } /* cuts: natural dark brown */
+.margarita .price-list li:nth-child(2) { --swatch: linear-gradient(180deg, #3B2418, #8A5A33 45%, var(--honey) 80%, #F3DDB3); } /* color: balayage melt */
+.margarita .price-list li:nth-child(3) { --swatch: linear-gradient(180deg, #5A3A25, #A8743F); } /* extensions: warm caramel */
+.margarita .price-list li:nth-child(4) { --swatch: linear-gradient(180deg, #6E2E3E, var(--rose)); } /* updos: rose for the big night */
+.margarita .price-list .name { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; } /* service name in the serif */
+.margarita .svc-desc { color: #E6D6E4; } /* light description text that reads on plum */
+.margarita .prices .price-note { color: #E6D6E4; } /* note under the list */
+.margarita .cut-img { border-radius: 200px 200px 12px 12px; box-shadow: none; outline: 1px solid var(--honey); outline-offset: 10px; } /* arched photo with a thin honey line around it */
+
+/* Quiet panels, plum buttons */
+.margarita .service-card, .margarita .fact, .margarita .steps li, .margarita .review { border: 0; box-shadow: none; border-radius: 10px; } /* plain panels */
+.margarita .service-card { background: #fff; border-left: 6px solid var(--honey); } /* honey edge, like a strand */
+.margarita .service-card:hover { transform: none; } /* no hover lift */
+.margarita .btn-primary { background: var(--plum); box-shadow: none; } /* plum button */
+.margarita .btn-primary:hover { background: var(--plum-deep); } /* darker on hover */
+.margarita .hero .btn-primary, .margarita .site-header .btn-primary, .margarita .visit .btn-primary { background: var(--honey); color: var(--plum-deep); } /* honey buttons on dark backgrounds */
+.margarita .steps li::before { background: var(--plum); } /* plum number disc */
+.margarita .review::before { color: #B8862F; } /* deep gold stars */
+.margarita .text-link, .margarita .phone { color: var(--plum); } /* plum links */
+.margarita .visit .phone { color: var(--honey); } /* honey phone number on dark */
+.margarita .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.margarita .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .margarita .action-bar { display: grid; grid-template-columns: 1.3fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons pinned to the bottom */
+  .margarita .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--plum-deep); } /* plum Directions */
+  .margarita .action-bar .action-main { background: var(--honey); color: var(--plum-deep); } /* honey Call button */
+  .margarita { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .margarita .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .margarita .price-list li { padding-left: 82px; } /* a little less room for the strand on phones */
+}
