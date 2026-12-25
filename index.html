@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">                                                       <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones -->
-  <title>Simply Hair by Margarita, New Windsor NY | Concept by Guerz</title>    <!-- tab title -->
-  <meta name="description" content="Concept homepage for Simply Hair by Margarita, a one-on-one salon at 357 Windsor Hwy in New Windsor, NY. Cuts, color, extensions and updos. 48 Google reviews, all five stars."> <!-- search snippet -->
+  <title>Simply Hair by Margarita | Hair Salon in New Windsor, NY (concept by Guerz)</title>    <!-- tab title -->
+  <meta name="description" content="One-on-one cuts, color, extensions and updos at 357 Windsor Hwy, Suite 700, New Windsor, NY. See Margarita's real work and book on Vagaro."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                       <!-- a concept, keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Pinyon+Script&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"> <!-- Marcellus for the caps, Pinyon for "by Margarita", Manrope for reading -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HairSalon",
-    "name": "Simply Hair by Margarita",
+    "name": "Simply Hair by Margarita", "description": "One-on-one cuts, color, extensions and updos at 357 Windsor Hwy, Suite 700, New Windsor, NY. See Margarita's real work and book on Vagaro.", "image": "https://margarita.guerz.lol/images/og.jpg",
     "telephone": "+1-845-729-9278",
     "url": "https://www.vagaro.com/simplyhairbymargarita",
     "address": { "@type": "PostalAddress", "streetAddress": "357 Windsor Hwy, Suite 700", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
@@ -24,13 +24,22 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "12:00", "closes": "20:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "16:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" }
-    ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 5.0, "reviewCount": 48 }
+    ]
   }
   </script> <!-- facts for search engines and maps -->
+  <link rel="canonical" href="https://margarita.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="Simply Hair by Margarita | Hair Salon in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="One-on-one cuts, color, extensions and updos at 357 Windsor Hwy, Suite 700, New Windsor, NY. See Margarita's real work and book on Vagaro."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://margarita.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://margarita.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A curtain of long hair"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the salon's official site. The hair up top is drawn in code; the photos are Margarita's own work, from her Vagaro page.</p> <!-- honest banner -->
+  <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard shortcut past the header -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not the salon's official site. The hair up top is drawn in code; the photos are Margarita's own work, from her Vagaro page.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main"><img src="images/logo.webp" alt="Simply Hair by Margarita" width="600" height="400"></a> <!-- her real logo -->
@@ -43,13 +52,13 @@
     <a class="btn btn-peach" href="https://www.vagaro.com/simplyhairbymargarita">Book on Vagaro</a> <!-- her real booking -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: a curtain of hair you run your fingers through -->
     <section class="hero" aria-labelledby="hero-title">
       <canvas id="hair" aria-hidden="true"></canvas>                                  <!-- the hair, drawn in code -->
       <div class="hero-copy">
         <h1 id="hero-title">Simply <span>by Margarita</span></h1>                  <!-- name as the headline, script echoes her logo -->
-        <p class="hair-hint" id="hair-hint">Run your fingers through it.</p>       <!-- what to do -->
+        <p class="hair-hint" id="hair-hint" role="status">Run your fingers through it.</p>       <!-- what to do -->
         <div class="hero-actions">
           <button type="button" class="btn btn-ghost" id="brush">Brush it out</button> <!-- does it for you -->
           <button type="button" class="btn btn-ghost" id="hand-on">Use my hand</button> <!-- camera -->
@@ -67,11 +76,11 @@
         <h2 id="consult-title">The consult</h2>
         <p>Every visit starts the same way: you sit, you talk, and nothing happens until you both agree on the plan. Pick what you'd come in for, then drag the line to see what she did for someone who asked.</p>
       </div>
-      <div class="goals" role="tablist" aria-label="What you'd come in for">
-        <button type="button" role="tab" class="goal" aria-selected="true" data-goal="blonde">Brighter, softer blonde</button>
-        <button type="button" role="tab" class="goal" aria-selected="false" data-goal="brunette">Rich, glossy brunette</button>
-        <button type="button" role="tab" class="goal" aria-selected="false" data-goal="copper">More length and warmth</button>
-        <button type="button" role="tab" class="goal" aria-selected="false" data-goal="shape">A healthy cut and shape</button>
+      <div class="goals" role="group" aria-label="What you'd come in for">
+        <button type="button" class="goal" aria-pressed="true" data-goal="blonde">Brighter, softer blonde</button>
+        <button type="button" class="goal" aria-pressed="false" data-goal="brunette">Rich, glossy brunette</button>
+        <button type="button" class="goal" aria-pressed="false" data-goal="copper">More length and warmth</button>
+        <button type="button" class="goal" aria-pressed="false" data-goal="shape">A healthy cut and shape</button>
       </div>
       <div class="compare" id="compare">                                              <!-- before under, after on top, clipped by the line -->
         <img class="compare-before" id="before" src="images/blonde-before.webp" alt="Before: the client's hair as she came in" width="450" height="900">
@@ -136,13 +145,13 @@
       </div>
       <table class="week">                                                              <!-- hours; today gets highlighted -->
         <caption>Hours</caption>
-        <tr data-days="1"><th>Monday</th><td>Closed</td></tr>
-        <tr data-days="2"><th>Tuesday</th><td>10 AM to 6 PM</td></tr>
-        <tr data-days="3"><th>Wednesday</th><td>Noon to 8 PM</td></tr>
-        <tr data-days="4"><th>Thursday</th><td>10 AM to 6 PM</td></tr>
-        <tr data-days="5"><th>Friday</th><td>10 AM to 4 PM</td></tr>
-        <tr data-days="6"><th>Saturday</th><td>9 AM to 4 PM</td></tr>
-        <tr data-days="0"><th>Sunday</th><td>Closed</td></tr>
+        <tr data-days="1"><th scope="row">Monday</th><td>Closed</td></tr>
+        <tr data-days="2"><th scope="row">Tuesday</th><td>10 AM to 6 PM</td></tr>
+        <tr data-days="3"><th scope="row">Wednesday</th><td>Noon to 8 PM</td></tr>
+        <tr data-days="4"><th scope="row">Thursday</th><td>10 AM to 6 PM</td></tr>
+        <tr data-days="5"><th scope="row">Friday</th><td>10 AM to 4 PM</td></tr>
+        <tr data-days="6"><th scope="row">Saturday</th><td>9 AM to 4 PM</td></tr>
+        <tr data-days="0"><th scope="row">Sunday</th><td>Closed</td></tr>
       </table>
       <iframe class="map" title="Map to Simply Hair by Margarita" loading="lazy" src="https://www.google.com/maps?q=Simply+Hair+by+Margarita,+357+Windsor+Hwy,+New+Windsor,+NY&amp;output=embed"></iframe> <!-- map -->
     </section>
@@ -153,7 +162,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Hand tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted hidden></video>                                  <!-- camera feed for hand mode, never shown -->
-  <script src="js/hair.js?v=20261225a"></script>                                    <!-- the hair, the before/after, the open badge -->
+  <video id="cam" playsinline muted hidden aria-hidden="true" tabindex="-1"></video>                                  <!-- camera feed for hand mode, never shown -->
+  <script src="js/hair.js?v=20261225c"></script>                                    <!-- the hair, the before/after, the open badge -->
 </body>
 </html>

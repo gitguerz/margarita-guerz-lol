@@ -58,7 +58,7 @@ h2 { font-size: clamp(32px, 4.4vw, 54px); }                    /* section headin
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; } /* buttons */
 .privacy { margin: 10px 0 0; font-size: 12px; color: #b9cdca; } /* privacy promise */
 .stars { margin: 22px 0 0; font-size: 15px; color: #d9e6e4; }  /* the proof */
-.stars b { color: var(--peach); }                              /* the number */
+.stars b { color: #ffd9c7; }                              /* the number */
 
 /* the consult */
 .consult { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head compare" "goals compare" "note compare"; align-content: start; gap: 18px clamp(24px, 5vw, 64px); padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 48px); max-width: 1180px; margin: 0 auto; } /* words left, photo right */
@@ -66,7 +66,7 @@ h2 { font-size: clamp(32px, 4.4vw, 54px); }                    /* section headin
 .consult-head p { max-width: 46ch; color: var(--soft); font-size: 17px; } /* intro */
 .goals { grid-area: goals; display: grid; gap: 10px; align-content: start; } /* the four goals, stacked */
 .goal { text-align: left; padding: 16px 20px; border-radius: 14px; border: 1.5px solid #d9cfc6; background: #fff; font: 600 17px/1.3 var(--body); color: var(--ink); cursor: pointer; } /* a goal card */
-.goal[aria-selected="true"] { border-color: var(--teal); background: var(--teal); color: #fff; } /* the chosen goal */
+.goal[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: #fff; } /* the chosen goal */
 .photo-note { grid-area: note; margin: 0; font-size: 13px; color: var(--soft); } /* where the photos come from */
 .compare { grid-area: compare; position: relative; aspect-ratio: 1 / 2; max-height: 720px; justify-self: center; width: min(100%, 360px); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(15,66,70,.6); background: #ddd; } /* the photo frame */
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* both photos fill the frame */
@@ -129,3 +129,10 @@ h2 { font-size: clamp(32px, 4.4vw, 54px); }                    /* section headin
   .work-grid, .voices, .visit { grid-template-columns: 1fr; }  /* one column */
   .work-grid { grid-template-columns: 1fr 1fr; }               /* photos two across */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 60; padding: 12px 16px; background: #111; color: #fff; font-weight: 700; } /* tucked away */
+.skip:focus { left: 8px; }                                    /* slides in for keyboards */

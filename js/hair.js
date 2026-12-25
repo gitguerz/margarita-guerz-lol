@@ -133,7 +133,7 @@ function runAuto(dt) {                                               // move the
   const lane = auto.x0 + (auto.x1 - auto.x0) * ((auto.k + .5) / auto.passes); // which column of hair this pass combs
   const y = H * (.08 + .9 * auto.t), x = lane + Math.sin(auto.t * 9) * (auto.x1 - auto.x0) / auto.passes * .45; // down, swaying side to side
   moveFinger(x, y);                                                  // the comb is a finger
-  if (auto.t >= 1) { auto.k++; auto.t = 0; finger.on = false; if (auto.k >= auto.passes) auto = null; } // next pass, or done
+  if (auto.t >= 1) { auto.k++; auto.t = 0; finger.on = false; if (auto.k >= auto.passes) { auto = null; strands.forEach(h => { h.frizz = 0; }); progress(0); } } // next pass, or done: the button always gets you all the way to smooth
 }
 brushBtn.addEventListener('click', () => { touched = true; if (done) { build(); say('Run your fingers through it.'); } brush(6); }); // brush it out; again starts over
 
@@ -151,10 +151,10 @@ handBtn.addEventListener('click', async () => {                      // "Use my 
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
     }
-    camOn = true; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // on
+    camOn = true; handBtn.textContent = 'Turn camera off'; // on
     say('Comb the air in front of your camera.');                    // new instruction
     watch(video);                                                    // start watching
-  } catch (err) { handBtn.textContent = 'Camera unavailable'; }      // no camera or no permission
+  } catch (err) { handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.'; }      // no camera or no permission
 });
 function watch(video) {                                              // follow the hand
   if (!camOn) return;
@@ -167,16 +167,21 @@ function watch(video) {                                              // follow t
 function stopCam() {                                                 // camera off
   camOn = false; finger.on = false; const v = document.getElementById('cam');
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
-  v.srcObject = null; handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Use my hand'; // back to start
+  v.srcObject = null; handBtn.textContent = 'Use my hand'; // back to start
 }
 
 // ---------- loop ----------
+let lastMove = performance.now();                                    // when the visitor last did anything
+for (const ev of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(ev, () => { lastMove = performance.now(); }, { passive: true }); // any sign of life
+const resting = () => performance.now() - lastMove > 4500;  // background motion stops by itself within 5 seconds
 let last = performance.now();                                        // frame timing
 function frame(t) {                                                  // one frame
   const dt = Math.min(.05, (t - last) / 1000); last = t;             // seconds since last frame
   runAuto(dt);                                                       // the automatic comb, if running
-  const avg = step(t);                                               // physics
-  if (t > demoUntil) progress(avg);                                  // hint updates, after the demo
+  if (!resting() || auto || camOn) {                                 // hair hangs still when nobody's touching it
+    const avg = step(t);                                             // physics
+    if (t > demoUntil) progress(avg);                                // hint updates, after the demo
+  }
   draw();                                                            // paint
   requestAnimationFrame(frame);                                      // next
 }
@@ -191,7 +196,7 @@ const before = document.getElementById('before'), after = document.getElementByI
 split.addEventListener('input', () => compare.style.setProperty('--split', split.value + '%')); // move the line
 const ALTS = { blonde: 'brighter, softer blonde', brunette: 'rich, glossy brunette', copper: 'longer hair with warm copper tones', shape: 'a healthy, even cut' }; // what each after shows
 document.querySelectorAll('.goal').forEach(btn => btn.addEventListener('click', () => { // pick a goal
-  document.querySelectorAll('.goal').forEach(b => b.setAttribute('aria-selected', String(b === btn))); // mark the choice
+  document.querySelectorAll('.goal').forEach(b => b.setAttribute('aria-pressed', String(b === btn))); // mark the choice
   const g = btn.dataset.goal;                                        // which one
   before.src = `images/${g}-before.webp`; after.src = `images/${g}-after.webp`; // swap the photos
   after.alt = `After: ${ALTS[g]}, when Margarita finished`;          // describe the result
